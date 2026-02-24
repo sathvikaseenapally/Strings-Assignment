@@ -1,0 +1,261 @@
+ASSIGNMENT - 1 ------------------>
+
+1. What is a String in Java?
+
+	Sequence of characters is known as a String.
+	Represented in " "(double quotes).
+
+2. Types of String in Java are?
+
+	There are two types.
+	a) Immutable strings
+	b) Mutable strings
+	
+3. In how many ways can you create string objects in Java?
+
+	In two ways,
+	a) Using new keyword
+	b) Without using new keyword
+
+4. What is a string constant pool?
+
+	Area which lies in heap memory where immutable strings are stored
+
+5. What do you mean by mutable and immutable objects?
+
+	Mutable - can be changed(without creating a new object)
+	Immutable - Cannot be changed(new object is created)
+
+6. Where exactly is the string constant pool located in the memory?
+	
+	It is located in the heap area.
+
+
+ASSIGNMENT - 2 ------------------>
+
+
+1. What is Mutable String in Java Explain with an example.
+	
+	Mutable string refers to a string that can be changed without creating a new object.
+	That means changes happens in the existing object.
+	Can be achieved using either StringBuffer or StringBuilder class.
+
+	Ex:
+		StringBuffer sb = new StringBuffer("java");
+		sb.append("tutorial");
+		System.out.println(sb);  \\changes happens in the existing string sb
+
+		output: javatutorial 
+
+2. WAP to reverse a String “PWSKILLS” to “SLLIKSPW”.
+
+StringBuffer sb = new StringBuffer("PWSKILLS");
+System.out.println(sb.reverse());
+
+output: SLLIKSWP
+
+
+3. WAP to reverse a sentence while preserving the position
+Think Twice
+“kniht eciwt”
+
+class Main {
+    public static void main(String[] args) {
+        StringBuffer str = new StringBuffer("Think twice");
+        StringBuffer str2 = new StringBuffer(str.substring(0,5));
+        str2.reverse();
+        StringBuffer str3 = new StringBuffer(str.substring(6,str.length()));
+        str3.reverse();
+        System.out.println(str2+" "+str3);
+    }
+}
+
+Output: knihT eciwt
+
+4. WAP to sort a String Alphabetically
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        
+        String str = "sathvika";
+        
+        char[] ch = str.toCharArray();  // convert to char array
+        Arrays.sort(ch);    // sort the array
+        ch.toString();   // convert back to string
+        System.out.println(ch);
+    }
+}
+
+Output : aahikstv
+
+
+ASSIGNMENT - 3 ------------------>
+
+1. Write a simple String program to take input from user?
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+	System.out.println("Enter something:");
+        Scanner sc = new Scanner(System.in);
+        String str = sc.nextLine();
+        System.out.println(str);
+    }
+}
+
+Output: Enter something: Sathvika
+	Sathvika
+
+2. How do you concatenate two strings in Java? Give an example.
+
+	Using + or concat() method
+	Ex:
+		String s = "Sath";
+       		s = s.concat("vika");
+       		System.out.println(s);
+
+		Output: Sathvika
+	
+3. How do you find the length of a string in Java Explain with an example.
+
+	Using length() method
+	Ex: 
+		String str = "Banana";
+		System.out.print(str.length());
+
+		Output: 6
+4. How do you compare two strings in Java? Give an Example.
+
+	Using, 	a) equals() method - checks only the content
+		b) == operator - checks the reference
+
+	Ex:
+		String s1 = "sath";
+		String s2 = "sath";
+		System.out.println(s1==s2);
+		System.out.println(s1.equals(s2));
+
+ 		Output: false
+			true
+
+5. Write a program to find the length of the string "refrigerator".
+
+String str = "refrigerator";
+System.out.print(str.length());
+
+Output: 12
+
+6. Write a program to check if the letter 'e' is present in the word 'Umbrella'.
+
+String s = "Umbrella";
+System.out.print(s.contains("e"));
+
+Output: true
+
+7. Write a program to delete all consonants from the string "Hello, have a good day".
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        String str = "Hello, have a good day";
+        String result = "";
+
+        for (int i = 0; i < str.length(); i++) {
+            char ch = Character.toLowerCase(str.charAt(i));
+            if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
+            result += str.charAt(i);
+            }
+        }
+
+        System.out.println(result);
+    }
+}
+
+Output: eoaeaooa
+
+
+ASSIGNMENT - 4----------------->
+
+
+1. Write a java program to Reverse a string without using the inbuilt method.
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        String str = "Sath";
+        String result = "";
+
+        for (int i = 0; i < str.length(); i++) {
+            result = str.charAt(i) + result;
+        }
+
+        System.out.println(result);
+    }
+}
+
+Output: htaS
+
+2. Write a java program to know whether the given string is palindrome.
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        String str = "Hello, have a good day";
+        String result = "";
+
+        for (int i = 0; i < str.length(); i++) {
+            result = str.charAt(i) + result;
+        }
+
+        if(result.equals(str)){
+            System.out.println("Palindrome");
+        }
+        else{
+            System.out.println("Not a palindrome");
+        }
+    }
+}
+
+Output: Not a palindrome
+
+3. Write a java program to convert upper case to lower case and vice versa.
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        String str = "HELLO";
+        str = str.toLowerCase();
+        System.out.println(str);
+    }
+}
+
+Output: hello
+
+4. Write a java program to remove a particular character from a String.
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        String str = "HELLO";
+        str = str.replace("E","");
+        System.out.println(str);
+    }
+}
+
+Output: HLLO
+
+5.Write a java program to find the index of a substring.
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        String str = "Hello";
+        System.out.println(str.indexOf("el"));
+    }
+}
+
+Output: 1
+
+
+
